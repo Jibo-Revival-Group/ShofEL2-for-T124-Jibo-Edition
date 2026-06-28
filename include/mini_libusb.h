@@ -19,7 +19,7 @@
 #define USB_CTRL_DEVICE_ENDPOINT_TO_HOST 0x82
 #define USB_CTRL_GET_STATUS 0x00
 
-#define USB_BULK_TIMEOUT 500
+#define USB_BULK_TIMEOUT 5000
 
 #if DEBUG
     #define DEBUG_MSG(fmt, ...) do { fprintf( stderr, "%s:%d:%s(): " fmt, \
