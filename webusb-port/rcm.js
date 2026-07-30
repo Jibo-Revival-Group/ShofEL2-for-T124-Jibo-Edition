@@ -154,7 +154,8 @@ class RCMHandler {
 
         try {
             const data = await usbDevice.receiveControlTransfer(
-                USB_CTRL_DEVICE_ENDPOINT_TO_HOST,
+                USB_CTRL_TYPE_VENDOR,
+                USB_CTRL_RECIPIENT_DEVICE,
                 USB_CTRL_GET_STATUS,
                 0,
                 0,

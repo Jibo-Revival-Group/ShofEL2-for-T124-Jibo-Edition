@@ -98,7 +98,13 @@ const FUSE_BASE = 0x7000F900;
 const FUSE_LEN = 0x300;
 
 // USB Control Constants
-const USB_CTRL_DEVICE_ENDPOINT_TO_HOST = 0x82;
+// WebUSB uses strings for requestType, direction is handled by method name
+const USB_CTRL_TYPE_VENDOR = 'vendor';
+const USB_CTRL_TYPE_STANDARD = 'standard';
+const USB_CTRL_TYPE_CLASS = 'class';
+const USB_CTRL_RECIPIENT_DEVICE = 'device';
+const USB_CTRL_RECIPIENT_INTERFACE = 'interface';
+const USB_CTRL_RECIPIENT_ENDPOINT = 'endpoint';
 const USB_CTRL_GET_STATUS = 0x00;
 const USB_BULK_TIMEOUT = 5000;
 
