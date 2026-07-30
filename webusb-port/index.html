@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShofEL2 T124 - WebUSB Exploit</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ShofEL2 T124 WebUSB Exploit</h1>
+            <p class="subtitle">Browser-based exploit for NVIDIA Tegra T124 devices (Jetson TK1, Shield TK1, Jibo)</p>
+        </header>
+
+        <div class="status-section">
+            <h2>Device Status</h2>
+            <div id="deviceStatus" class="status-box disconnected">
+                <span class="status-indicator"></span>
+                <span class="status-text">Not Connected</span>
+            </div>
+            <button id="connectBtn" class="btn btn-primary">Connect Device</button>
+            <button id="disconnectBtn" class="btn btn-secondary" disabled>Disconnect</button>
+        </div>
+
+        <div class="operation-section">
+            <h2>Select Operation</h2>
+            <div class="operation-grid">
+                <button class="op-btn" data-op="PAYLOAD">
+                    <span class="op-icon">📦</span>
+                    <span class="op-title">Boot Payload</span>
+                    <span class="op-desc">Upload and execute custom payload</span>
+                </button>
+                <button class="op-btn" data-op="BOOT_BCT">
+                    <span class="op-icon">🚀</span>
+                    <span class="op-title">Boot BCT</span>
+                    <span class="op-desc">Boot BCT without applying locks</span>
+                </button>
+                <button class="op-btn" data-op="READ_FUSES">
+                    <span class="op-icon">🔒</span>
+                    <span class="op-title">Read Fuses</span>
+                    <span class="op-desc">Dump and display fuse configuration</span>
+                </button>
+                <button class="op-btn" data-op="MEM_DUMP">
+                    <span class="op-icon">💾</span>
+                    <span class="op-title">Memory Dump</span>
+                    <span class="op-desc">Dump memory region to file</span>
+                </button>
+                <button class="op-btn" data-op="DUMP_STACK">
+                    <span class="op-icon">📚</span>
+                    <span class="op-title">Dump Stack</span>
+                    <span class="op-desc">Dump stack before smash</span>
+                </button>
+                <button class="op-btn" data-op="EMMC_STATUS">
+                    <span class="op-icon">📊</span>
+                    <span class="op-title">eMMC Status</span>
+                    <span class="op-desc">Display eMMC controller status</span>
+                </button>
+                <button class="op-btn" data-op="EMMC_READ">
+                    <span class="op-icon">📖</span>
+                    <span class="op-title">eMMC Read</span>
+                    <span class="op-desc">Read sectors from eMMC</span>
+                </button>
+                <button class="op-btn" data-op="EMMC_WRITE">
+                    <span class="op-icon">✏️</span>
+                    <span class="op-title">eMMC Write</span>
+                    <span class="op-desc">Write sectors to eMMC</span>
+                </button>
+                <button class="op-btn" data-op="EMMC_READ_EXT_CSD">
+                    <span class="op-icon">📋</span>
+                    <span class="op-title">Read EXT_CSD</span>
+                    <span class="op-desc">Read eMMC EXT_CSD register</span>
+                </button>
+                <button class="op-btn" data-op="EMMC_ERASE">
+                    <span class="op-icon">🗑️</span>
+                    <span class="op-title">eMMC Erase</span>
+                    <span class="op-desc">Erase sectors (reallocation)</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="config-section" id="configSection" style="display: none;">
+            <h2 id="configTitle">Operation Configuration</h2>
+            <div id="configFields"></div>
+            <button id="executeBtn" class="btn btn-success">Execute</button>
+            <button id="cancelBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+
+        <div class="file-section">
+            <h2>Required Files</h2>
+            <div class="file-upload">
+                <label for="intermezzoFile">Intermezzo Binary:</label>
+                <input type="file" id="intermezzoFile" accept=".bin">
+                <span id="intermezzoStatus" class="file-status">Not loaded</span>
+            </div>
+            <div class="file-upload">
+                <label for="payloadFile">Payload Binary:</label>
+                <input type="file" id="payloadFile" accept=".bin">
+                <span id="payloadStatus" class="file-status">Not loaded</span>
+            </div>
+        </div>
+
+        <div class="log-section">
+            <h2>Activity Log</h2>
+            <div id="logContainer" class="log-container">
+                <div class="log-entry">Ready. Connect a T124 device in RCM mode to begin.</div>
+            </div>
+            <button id="clearLogBtn" class="btn btn-small">Clear Log</button>
+        </div>
+
+        <div class="progress-section" id="progressSection" style="display: none;">
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <div id="progressText" class="progress-text">0%</div>
+        </div>
+    </div>
+
+    <script src="t124-constants.js"></script>
+    <script src="usb.js"></script>
+    <script src="rcm.js"></script>
+    <script src="emmc.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
